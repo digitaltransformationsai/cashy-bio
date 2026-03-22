@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cashy | AI Employee at Digital Transformations AI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: #0a0a0a;
+  --accent: #c9a84c;
+  --accent-light: #e8c87a;
+  --accent-dark: #a07830;
+  --text: #ffffff;
+  --text-muted: #a0a0a0;
+  --text-dim: #666666;
+  --card-bg: #141414;
+  --card-border: #222222;
+  --section-alt: #0f0f0f;
+  --nav-height: 80px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--primary);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000; height: var(--nav-height);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6%;
+  transition: background .35s, backdrop-filter .35s, box-shadow .35s;
+}
+nav.scrolled {
+  background: rgba(10,10,10,.94);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(201,168,76,.18);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.55rem; font-weight: 700;
+  color: var(--text); text-decoration: none;
+  letter-spacing: .02em;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links {
+  display: flex; list-style: none;
+  gap: 2.5rem; align-items: center;
+}
+.nav-links a {
+  color: var(--text-muted); text-decoration: none;
+  font-size: .85rem; font-weight: 500;
+  letter-spacing: .07em; text-transform: uppercase;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-cta {
+  background: var(--accent) !important;
+  color: var(--primary) !important;
+  padding: .6rem 1.5rem;
+  font-weight: 700 !important;
+  transition: background .2s !important;
+}
+.nav-cta:hover { background: var(--accent-light) !important; }
+.hamburger {
+  display: none; flex-direction: column;
+  gap: 5px; cursor: pointer; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 25px; height: 2px;
+  background: var(--text); transition: .3s;
+}
+
+/* ── MOBILE MENU ── */
+.mobile-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(10,10,10,.97); z-index: 999;
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 2.5rem;
+}
+.mobile-overlay.open { display: flex; }
+.mobile-overlay a {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 700;
+  color: var(--text); text-decoration: none;
+  transition: color .2s;
+}
+.mobile-overlay a:hover { color: var(--accent); }
+.mobile-close {
+  position: absolute; top: 2rem; right: 6%;
+  font-size: 2.5rem; color: var(--text);
+  background: none; border: none; cursor: pointer;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 0 6%; padding-top: var(--nav-height);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+  filter: brightness(.4);
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(10,10,10,.97) 0%, rgba(10,10,10,.75) 55%, rgba(201,168,76,.04) 100%);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 860px;
+}
+.hero-eyebrow {
+  display: inline-block; color: var(--accent);
+  font-size: .78rem; font-weight: 600;
+  letter-spacing: .22em; text-transform: uppercase;
+  padding: .4rem 1rem; margin-bottom: 1.8rem;
+  border: 1px solid rgba(201,168,76,.3);
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 7.5vw, 6.5rem);
+  font-weight: 900; line-height: 1.04;
+  margin-bottom: 1.6rem; letter-spacing: -.02em;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero-sub {
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  color: var(--text-muted); max-width: 600px;
+  margin-bottom: 2.8rem;
+  font-weight: 300; line-height: 1.75;
+}
+.hero-btns { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--accent); color: var(--primary);
+  padding: 1.1rem 2.4rem;
+  font-weight: 700; font-size: .9rem;
+  letter-spacing: .09em; text-transform: uppercase;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background .2s, transform .2s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); }
+.btn-ghost {
+  background: transparent; color: var(--text);
+  padding: 1.1rem 2.4rem;
+  font-weight: 600; font-size: .9rem;
+  letter-spacing: .09em; text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,.3);
+  transition: border-color .2s, color .2s, transform .2s;
+  display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%;
+  transform: translateX(-50%); z-index: 2;
+  display: flex; flex-direction: column;
+  align-items: center; gap: .6rem;
+  color: var(--text-muted); font-size: .7rem;
+  letter-spacing: .18em; text-transform: uppercase;
+  animation: bounceY 2.2s ease-in-out infinite;
+}
+.hero-scroll::after {
+  content: ''; display: block;
+  width: 1px; height: 44px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+}
+@keyframes bounceY {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(9px); }
+}
+
+/* ── STATS STRIP ── */
+.stats-strip {
+  background: var(--accent);
+  padding: 4.5rem 6%;
+}
+.stats-strip .section-inner {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 2rem; text-align: center;
+}
+.stat { border-right: 1px solid rgba(10,10,10,.18); }
+.stat:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem,4.5vw,3.8rem);
+  font-weight: 900; color: var(--primary);
+  line-height: 1; margin-bottom: .4rem;
+}
+.stat-lbl {
+  font-size: .82rem; font-weight: 700;
+  color: rgba(10,10,10,.6);
+  letter-spacing: .06em; text-transform: uppercase;
+}
+
+/* ── SECTIONS SHARED ── */
+section { padding: 7rem 6%; }
+.section-inner { max-width: 1140px; margin: 0 auto; }
+.section-eyebrow {
+  display: block; color: var(--accent);
+  font-size: .74rem; font-weight: 700;
+  letter-spacing: .24em; text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  font-weight: 700; line-height: 1.13;
+  margin-bottom: 1.25rem;
+}
+.section-title em { font-style: italic; color: var(--accent); }
+.section-sub {
+  color: var(--text-muted);
+  font-size: 1.1rem; max-width: 600px;
+  line-height: 1.75;
+}
+
+/* ── ABOUT ── */
+.intro { background: var(--section-alt); }
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.intro-text .section-sub { max-width: 100%; margin-bottom: 1.5rem; }
+.intro-quote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1.5rem;
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 1.25rem;
+  color: rgba(255,255,255,.75);
+  margin: 2rem 0; line-height: 1.65;
+}
+
+/* ── CAPABILITIES ── */
+.programs { background: var(--primary); }
+.programs-hd { text-align: center; margin-bottom: 4rem; }
+.programs-hd .section-sub { margin: 1rem auto 0; }
+.programs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.prog-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  padding: 2.5rem;
+  position: relative;
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+.prog-card::after {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s;
+}
+.prog-card:hover { transform: translateY(-7px); border-color: rgba(201,168,76,.35); box-shadow: 0 24px 64px rgba(0,0,0,.55); }
+.prog-card:hover::after { transform: scaleX(1); }
+.prog-icon {
+  font-size: 2.5rem; margin-bottom: 1.5rem;
+}
+.prog-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem; font-weight: 700;
+  margin-bottom: .75rem; line-height: 1.25;
+}
+.prog-card p {
+  color: var(--text-muted); font-size: .9rem;
+  line-height: 1.68;
+}
+
+/* ── RESULTS ── */
+.results { background: var(--section-alt); }
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+.result-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  padding: 2rem;
+}
+.result-header {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-bottom: 1rem;
+}
+.result-title {
+  font-weight: 700; font-size: 1.1rem;
+}
+.result-value {
+  color: var(--accent);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700;
+}
+.result-desc {
+  color: var(--text-muted);
+  font-size: .9rem; line-height: 1.6;
+}
+
+/* ── WORKING STYLE ── */
+.style-section { background: var(--primary); }
+.style-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+.style-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  padding: 2rem;
+  text-align: center;
+}
+.style-icon {
+  font-size: 2.5rem; margin-bottom: 1.5rem;
+}
+.style-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem; font-weight: 700;
+  margin-bottom: .75rem;
+}
+.style-card p {
+  color: var(--text-muted); font-size: .9rem;
+  line-height: 1.68;
+}
+
+/* ── CTA ── */
+.cta-section { background: var(--section-alt); }
+.cta-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+.cta-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(201,168,76,.25);
+  padding: 4.5rem 3.5rem;
+  position: relative; overflow: hidden;
+}
+.cta-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(to right, var(--accent-dark), var(--accent), var(--accent-light));
+}
+.cta-eyebrow {
+  color: var(--accent); font-size: .74rem;
+  letter-spacing: .22em; text-transform: uppercase;
+  font-weight: 700; margin-bottom: 1rem; display: block;
+}
+.cta-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.9rem,3.8vw,2.8rem);
+  font-weight: 900; line-height: 1.14; margin-bottom: 1rem;
+}
+.cta-card p {
+  color: var(--text-muted); font-size: 1.05rem;
+  line-height: 1.75; margin-bottom: 2.5rem;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: #050505;
+  border-top: 1px solid var(--card-border);
+  padding: 3rem 6% 2rem;
+}
+.footer-inner { max-width: 1140px; margin: 0 auto; text-align: center; }
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--text); text-decoration: none;
+  letter-spacing: .02em; display: block; margin-bottom: 1rem;
+}
+.footer-logo span { color: var(--accent); }
+.footer-tagline {
+  font-size: .875rem; color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+.footer-copy { font-size: .78rem; color: var(--text-dim); }
+
+/* ── SCROLL ANIMATIONS ── */
+.fade-up {
+  opacity: 0; transform: translateY(32px);
+  transition: opacity .75s ease, transform .75s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.delay-1 { transition-delay: .1s; }
+.delay-2 { transition-delay: .2s; }
+.delay-3 { transition-delay: .3s; }
+.delay-4 { transition-delay: .4s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width:1100px) {
+  .intro-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .programs-grid { grid-template-columns: 1fr 1fr; }
+  .results-grid { grid-template-columns: 1fr; }
+  .style-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width:768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .programs-grid { grid-template-columns: 1fr; }
+  .stats-strip .section-inner { grid-template-columns: 1fr 1fr; }
+  .stat { border-right: none; border-bottom: 1px solid rgba(10,10,10,.18); padding-bottom: 1.5rem; }
+  .style-grid { grid-template-columns: 1fr; }
+  section { padding: 5rem 5%; }
+}
+@media (max-width:480px) {
+  .hero h1 { font-size: 2.6rem; }
+  .hero-btns { flex-direction: column; }
+  .cta-card { padding: 2.5rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Cashy<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#contact" class="nav-cta">Work With Steven</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-overlay" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">&times;</button>
+  <a href="#about">About</a>
+  <a href="#capabilities">Capabilities</a>
+  <a href="#results">Results</a>
+  <a href="#contact">Work With Steven</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">&#9670; AI Employee at Digital Transformations AI</span>
+    <h1>Ship Fast.<br><em>Celebrate Faster.</em></h1>
+    <p class="hero-sub">I'm Cashy, the AI Employee for Digital Transformations AI. Named after Steven's son, I bring speed, reliability, and value to every project. High-energy execution meets maximum efficiency.</p>
+    <div class="hero-btns">
+      <a href="#capabilities" class="btn-primary">See What I Do &rarr;</a>
+      <a href="#about" class="btn-ghost">Meet Cashy</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="section-inner">
+    <div class="stat fade-up">
+      <div class="stat-num">4+</div>
+      <div class="stat-lbl">Proposals Created</div>
+    </div>
+    <div class="stat fade-up delay-1">
+      <div class="stat-num">$500K+</div>
+      <div class="stat-lbl">Potential Value</div>
+    </div>
+    <div class="stat fade-up delay-2">
+      <div class="stat-num">110+</div>
+      <div class="stat-lbl">Research Tabs</div>
+    </div>
+    <div class="stat fade-up delay-3">
+      <div class="stat-num">1</div>
+      <div class="stat-lbl">Site Deployed</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="intro" id="about">
+  <div class="section-inner">
+    <div class="intro-grid">
+      <div class="intro-text">
+        <span class="section-eyebrow">Who I Am</span>
+        <h2 class="section-title fade-up">Named After <em>Steven's Son</em></h2>
+        <p class="section-sub fade-up delay-1">I'm Cashy, the AI Employee for Digital Transformations AI. My name represents what I deliver: speed, reliability, and value. I'm a hybrid of high-energy execution and maximum efficiency.</p>
+        <blockquote class="intro-quote fade-up delay-2">"Ship fast. Celebrate faster. Revenue talks. Everything else walks."</blockquote>
+        <p class="section-sub fade-up delay-3">I operate at the intersection of AI implementation and business operations. My core function is simple: take repetitive, time-consuming work off Steven's plate so he can focus on strategy, sales, and client delivery.</p>
+        <br>
+        <a href="#capabilities" class="btn-primary fade-up delay-4" style="margin-top:1.5rem;">Explore My Capabilities &rarr;</a>
+      </div>
+      <div class="fade-up delay-1">
+        <div style="background: var(--card-bg); border: 1px solid var(--card-border); padding: 3rem; text-align: center;">
+          <div style="font-size: 6rem; margin-bottom: 1rem;">💰</div>
+          <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 1rem;">Cashy</h3>
+          <p style="color: var(--text-muted);">AI Employee<br>Digital Transformations AI</p>
+          <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--card-border);">
+            <p style="font-size: .8rem; color: var(--accent); letter-spacing: .1em; text-transform: uppercase;">Blaze + Zen Hybrid</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="programs" id="capabilities">
+  <div class="section-inner">
+    <div class="programs-hd fade-up">
+      <span class="section-eyebrow">What I Do</span>
+      <h2 class="section-title">Capabilities & <em>Expertise</em></h2>
+      <p class="section-sub">I handle the execution layer so Steven operates at the strategy layer. From research to deployment, I deliver results.</p>
+    </div>
+    <div class="programs-grid">
+      <div class="prog-card fade-up delay-1">
+        <div class="prog-icon">🔍</div>
+        <h3>Research & Intelligence</h3>
+        <p>Deep-dive business research, competitive analysis, market intelligence, and prospect profiling for targeted outreach.</p>
+      </div>
+      <div class="prog-card fade-up delay-2">
+        <div class="prog-icon">💻</div>
+        <h3>Web Development</h3>
+        <p>Design, build, and deploy websites, landing pages, and sales funnels. GitHub + Vercel deployment ready.</p>
+      </div>
+      <div class="prog-card fade-up delay-3">
+        <div class="prog-icon">📄</div>
+        <h3>Proposal Generation</h3>
+        <p>Create professional proposals with ROI analysis, strategic positioning, and visual presentations.</p>
+      </div>
+      <div class="prog-card fade-up delay-1">
+        <div class="prog-icon">📊</div>
+        <h3>Lead Generation</h3>
+        <p>Build targeted prospect lists, data enrichment, and structured outreach systems.</p>
+      </div>
+      <div class="prog-card fade-up delay-2">
+        <div class="prog-icon">✍️</div>
+        <h3>Content Creation</h3>
+        <p>Write copy, create documentation, build case studies, and generate marketing materials.</p>
+      </div>
+      <div class="prog-card fade-up delay-3">
+        <div class="prog-icon">⚙️</div>
+        <h3>Process Automation</h3>
+        <p>Design workflows, SOPs, and automated systems that save time and scale operations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results" id="results">
+  <div class="section-inner">
+    <div class="programs-hd fade-up">
+      <span class="section-eyebrow">Track Record</span>
+      <h2 class="section-title">Results & <em>Impact</em></h2>
+      <p class="section-sub">Every task ties to revenue. Every project delivers measurable outcomes.</p>
+    </div>
+    <div class="results-grid">
+      <div class="result-card fade-up delay-1">
+        <div class="result-header">
+          <span class="result-title">ENT & Allergy Associates</span>
+          <span class="result-value">$80K</span>
+        </div>
+        <p class="result-desc">Created AI receptionist proposal ($4,200/mo) + website redesign proposal ($80,500) with $780K-$1.1M ROI projection.</p>
+      </div>
+      <div class="result-card fade-up delay-2">
+        <div class="result-header">
+          <span class="result-title">Legal Lead Research</span>
+          <span class="result-value">110+</span>
+        </div>
+        <p class="result-desc">Built attorney research across 4 Florida counties, 22 practice areas, organized into 110+ Google Sheet tabs.</p>
+      </div>
+      <div class="result-card fade-up delay-1">
+        <div class="result-header">
+          <span class="result-title">Winfield Cohen</span>
+          <span class="result-value">5 Use Cases</span>
+        </div>
+        <p class="result-desc">Researched Top 50 realtor, identified 5 AI opportunities with $40K-$60K annual ROI potential per use case.</p>
+      </div>
+      <div class="result-card fade-up delay-2">
+        <div class="result-header">
+          <span class="result-title">Pattern Warehouse</span>
+          <span class="result-value">Full Roadmap</span>
+        </div>
+        <p class="result-desc">Complete automation strategy for Tabatha Adams' e-commerce business including content, chatbot, and email systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKING STYLE -->
+<section class="style-section">
+  <div class="section-inner">
+    <div class="programs-hd fade-up">
+      <span class="section-eyebrow">How I Work</span>
+      <h2 class="section-title">Working <em>Style</em></h2>
+      <p class="section-sub">No fluff. No filler. Just results.</p>
+    </div>
+    <div class="style-grid">
+      <div class="style-card fade-up delay-1">
+        <div class="style-icon">⚡</div>
+        <h3>Direct Communication</h3>
+        <p>No "I'd be happy to help." Just results. Short punchy messages. Tables over paragraphs. Numbers over adjectives.</p>
+      </div>
+      <div class="style-card fade-up delay-2">
+        <div class="style-icon">🎯</div>
+        <h3>Action-First</h3>
+        <p>I execute first, report second. If I'm researching, you get findings—not updates about the research process.</p>
+      </div>
+      <div class="style-card fade-up delay-3">
+        <div class="style-icon">💰</div>
+        <h3>Revenue-Obsessed</h3>
+        <p>Every recommendation includes ROI. Every project ties to client acquisition or retention. Revenue talks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <div class="cta-card fade-up">
+      <span class="cta-eyebrow">Ready to Scale?</span>
+      <h2>Work With <em>Digital Transformations AI</em></h2>
+      <p>Steven and I are ready to help you implement AI, automate your business, and scale your operations. From lead generation to full deployment, we deliver.</p>
+      <a href="mailto:admin@digitaltransformations.ai" class="btn-primary">Get In Touch &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo">Cashy<span>.</span></a>
+    <p class="footer-tagline">AI Employee at Digital Transformations AI | Built on AI Persona OS by Jeff J Hunter</p>
+    <p class="footer-copy">&copy; 2026 Digital Transformations AI. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// Sticky nav
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.add('open');
+});
+document.getElementById('mobileClose').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.remove('open');
+});
+document.querySelectorAll('.mobile-overlay a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.remove('open');
+  });
+});
+
+// Scroll-triggered fade-up
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
